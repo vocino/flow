@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vocino Design System - CSS Variables */
+:root {
+  --bg: #0F1419;
+  --surface-1: #161B22;
+  --surface-2: #1E242C;
+  --selection: #263040;
+  --border: #2B3440;
+
+  --text-primary: #E6EDF3;
+  --text-secondary: #9BA7B4;
+  --text-muted: #6B7785;
+  --text-disabled: #4B5563;
+
+  --brand: #00CCFF;
+  --accent-blue: #4DA3FF;
+  --accent-purple: #9D7CFF;
+
+  --success: #3DFA9A;
+  --warning: #E6E87A;
+  --attention: #FFB86B;
+  --danger: #FF5C5C;
+
+  --gradient-primary: linear-gradient(90deg, #00CCFF 0%, #4DA3FF 100%);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-brand text-bg font-medium px-6 py-3 rounded-button;
+    @apply hover:bg-[#00B8E6] focus:outline-none;
+    transition: background-color 0.2s;
+  }
+  .btn-primary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.35);
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-border text-text-primary font-medium px-6 py-3 rounded-button;
+    @apply hover:bg-surface-2 focus:outline-none;
+    transition: background-color 0.2s;
+  }
+  .btn-secondary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.35);
+  }
+
+  .btn-destructive {
+    @apply bg-danger text-bg font-medium px-6 py-3 rounded-button;
+    @apply hover:bg-[#E64A4A] focus:outline-none;
+    transition: background-color 0.2s;
+  }
+  .btn-destructive:focus-visible {
+    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.35);
+  }
+
+  /* Link Styles */
+  a {
+    @apply text-brand hover:brightness-110;
+    transition: filter 0.2s;
+  }
+
+  /* Input Styles */
+  input, textarea {
+    @apply bg-surface-1 border border-border text-text-primary placeholder:text-text-muted;
+    @apply focus:border-brand focus:outline-none;
+    @apply rounded-button px-4 py-2;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus-visible, textarea:focus-visible {
+    box-shadow: 0 0 0 1px rgba(0, 204, 255, 0.25);
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-surface-1 border border-border rounded-card p-6;
+    @apply hover:bg-surface-2 transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-vocino::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .scrollbar-vocino::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+  
+  .scrollbar-vocino::-webkit-scrollbar-thumb {
+    @apply bg-border;
+    border-radius: 4px;
+  }
+  
+  .scrollbar-vocino::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-blue;
+  }
+}
